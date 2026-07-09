@@ -1,0 +1,96 @@
+﻿값 형식과 참조 형식 
+
+C#으로 작성한 프로그램이 사용하는 두 가지 메모리 영역 : 
+1. 스택 - 값 형식
+2. 힙 - 참조 형식
+
+{ // 코드 블록 시작
+	// 값 형식
+	int a = 10; // a는 스택에 저장됨
+	int b = a;  // b는 a의 값을 복사하여 스택에 저장됨
+	b = 20;     // b를 변경해도 a에는 영향 없음
+	
+	// 참조 형식
+	class MyClass
+	{
+		public int Value;
+	}
+	MyClass obj1 = new MyClass(); // obj1은 힙에 저장된 객체를 가리킴
+	obj1.Value = 10;
+	MyClass obj2 = obj1; // obj2는 obj1이 가리키는 같은 객체를 가리킴
+	obj2.Value = 20;     // obj2를 통해 객체의 값을 변경하면, obj1에도 영향 있음
+	Console.WriteLine(obj1.Value); // 출력: 20
+}
+
+*코드 블럭 안에서 생성된 모든 값 형식의 변수들은 프로그램 실행이 중괄호를 만나면 메모리에서 제거
+*스택은 자동으로 제거 되므로 가비지 컬렉터가 필요없음 
+
+[ 참조 형식 ]
+- 참조 형식 변수 = 힙 + 스택 , 둘 다 사용
+- 힙 영역 : 데이터를 저장
+- 스택 영역 : 데이터가 저장된 힙 메모리의 주소 
+
+정수 계열
+byte : 부호없는 정수 , 1바이트 , 0~255
+sbyte : 부호있는 정수 , 1바이트 , -128~127
+short : 부호있는 정수 , 2바이트 , -32,768~32,767
+ushort : 부호없는 정수 , 2바이트 , 0~65,535
+int : 부호있는 정수 , 4바이트 , -2,147,483,648~2,147,483,647
+uint : 부호없는 정수 , 4바이트 , 0~4,294,967,295
+char : 유니코드 , 2바이트 
+
+>> 메모리 효율 고려하여 사용 
+
+간혹 16진수 리터럴 사용
+byte c = 0xFF; // 255
+Console.WriteLine($"c = {c}"); // 출력: c = 255
+
+부동소수점 계열
+float : 4바이트 , 7자리 정밀도
+double : 8바이트 , 15~16자리 정밀도
+
+** Console.Write() : 줄바꿈X
+Console.WriteLine() : 줄바꿈O
+
+논리 형식 
+bool : 1바이트 , true/false
+
+
+Object 형식 - 모든 데이터 다룰 수 있음
+
+Boxing, UnBoxing 
+object a = 20;
+int b = (int)a; // UnBoxing
+
+*소수점과 정수 형식 사이의 변환
+*문자열 숫자로 숫자를 문자열
+int a = int.Parse("1234"); 
+float b = float.Parse("3.24");
+
+int c = 12345;
+string d = c.ToString();
+
+상수 Constants 
+열거 형식 Enumerator 
+
+[ 상수 ] : 전 언제나 변하지 않을 거예요
+- 선언하고 난 후 데이터를 변경 할 수 없음 
+const int a = 5; 
+a = 6; // 오류 발생
+
+[ 열거 형식 ] : 여러 개의 상수를 정리합시다 
+- 종류는 같지만 다른 값을 갖는 상수 선언해야 할 때 
+- 수백개의 상수 중에 하나 중복되는 값을 갖는 상수가 존재하면 문제
+- 정수 계열 만 사용 가능 : byte, sbyte, short, ushort, int, uint, long, ulong, char
+
+const int RESULT_YES = 1;
+const int RESULT_NO = 2;
+const int RESULT_CONFIRM = 3;
+const int RESULT_CANCEL = 4;
+const int RESULT_OK = 5;
+
+>> 
+
+enum DialogResult { YES, NO, CANCEL, CONFIRM , OK} 
+					1	 2	 3		 4			5 >> 컴파일러가 자동할당 
+Console.WriteLine((int)DialogResult.YES); // 출력: 0
